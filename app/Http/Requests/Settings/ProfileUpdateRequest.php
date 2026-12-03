@@ -14,6 +14,7 @@ class ProfileUpdateRequest extends FormRequest
     /**
      * Prepare the data for validation.
      */
+    #[\Override]
     protected function prepareForValidation(): void
     {
         if (config('fortify.lowercase_usernames') && is_string($this->input('email'))) {

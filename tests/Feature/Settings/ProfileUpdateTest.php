@@ -38,9 +38,9 @@ class ProfileUpdateTest extends TestCase
 
         $user->refresh();
 
-        $this->assertSame('Test User', $user->name);
-        $this->assertSame('test@example.com', $user->email);
-        $this->assertNull($user->email_verified_at);
+        expect($user->name)->toBe('Test User')
+            ->and($user->email)->toBe('test@example.com')
+            ->and($user->email_verified_at)->toBeNull();
     }
 
     public function test_email_is_stored_in_lowercase_so_the_user_can_still_log_in()
@@ -55,7 +55,7 @@ class ProfileUpdateTest extends TestCase
             ])
             ->assertSessionHasNoErrors();
 
-        $this->assertSame('test@example.com', $user->refresh()->email);
+        expect($user->refresh()->email)->toBe('test@example.com');
 
         $this->post(route('logout'));
 
@@ -101,7 +101,7 @@ class ProfileUpdateTest extends TestCase
             ->assertSessionHasNoErrors()
             ->assertRedirect(route('profile.edit'));
 
-        $this->assertNotNull($user->refresh()->email_verified_at);
+        expect($user->refresh()->email_verified_at)->not->toBeNull();
     }
 
     public function test_user_can_delete_their_account()
@@ -119,7 +119,7 @@ class ProfileUpdateTest extends TestCase
             ->assertRedirect(route('home'));
 
         $this->assertGuest();
-        $this->assertNull($user->fresh());
+        expect($user->fresh())->toBeNull();
     }
 
     public function test_correct_password_must_be_provided_to_delete_account()
@@ -137,6 +137,6 @@ class ProfileUpdateTest extends TestCase
             ->assertSessionHasErrors('password')
             ->assertRedirect(route('profile.edit'));
 
-        $this->assertNotNull($user->fresh());
+        expect($user->fresh())->not->toBeNull();
     }
 }
