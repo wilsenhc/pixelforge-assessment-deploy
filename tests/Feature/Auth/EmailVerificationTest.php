@@ -55,7 +55,7 @@ class EmailVerificationTest extends TestCase
 
         Event::assertDispatched(Verified::class);
 
-        $this->assertTrue($user->fresh()->hasVerifiedEmail());
+        expect($user->fresh()->hasVerifiedEmail())->toBeTrue();
         $response->assertRedirect(route('dashboard', absolute: false).'?verified=1');
     }
 
@@ -74,7 +74,7 @@ class EmailVerificationTest extends TestCase
         $this->actingAs($user)->get($verificationUrl);
 
         Event::assertNotDispatched(Verified::class);
-        $this->assertFalse($user->fresh()->hasVerifiedEmail());
+        expect($user->fresh()->hasVerifiedEmail())->toBeFalse();
     }
 
     public function test_email_is_not_verified_with_invalid_user_id(): void
@@ -92,7 +92,7 @@ class EmailVerificationTest extends TestCase
         $this->actingAs($user)->get($verificationUrl);
 
         Event::assertNotDispatched(Verified::class);
-        $this->assertFalse($user->fresh()->hasVerifiedEmail());
+        expect($user->fresh()->hasVerifiedEmail())->toBeFalse();
     }
 
     public function test_verified_user_is_redirected_to_dashboard_from_verification_prompt(): void
@@ -123,6 +123,6 @@ class EmailVerificationTest extends TestCase
             ->assertRedirect(route('dashboard', absolute: false).'?verified=1');
 
         Event::assertNotDispatched(Verified::class);
-        $this->assertTrue($user->fresh()->hasVerifiedEmail());
+        expect($user->fresh()->hasVerifiedEmail())->toBeTrue();
     }
 }
