@@ -50,3 +50,6 @@ yarn-error.log
 /opencode.json
 /opencode.jsonc
 .env.before_lerd
+
+# Local git history backups (object-format migrations)
+/.git.*-backup

@@ -65,6 +65,16 @@ class Generation extends Model
 
     protected $keyType = 'string';
 
+    /**
+     * The database default is not portable: MySQL rejects defaults on JSON
+     * columns, Postgres accepts them. Keep the default at the model level.
+     *
+     * @var array<string, string>
+     */
+    protected $attributes = [
+        'reference_images' => '[]',
+    ];
+
     #[\Override]
     protected static function booted(): void
     {

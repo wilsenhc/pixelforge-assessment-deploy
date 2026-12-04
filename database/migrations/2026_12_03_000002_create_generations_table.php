@@ -20,7 +20,7 @@ return new class extends Migration
             $table->text('prompt');
             $table->string('size', 9);
             $table->string('quality', 8);
-            $table->jsonb('reference_images')->default('[]');
+            $table->jsonb('reference_images');
 
             $table->string('status', 12)->default('waiting');
 
